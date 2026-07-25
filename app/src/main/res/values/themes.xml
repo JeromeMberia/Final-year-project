@@ -1,0 +1,22 @@
+<resources>
+    <!-- Base application theme targeting Light Mode functionality -->
+    <style name="Theme.MyShop" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Change Primary colors to your dashboard slate/dark color -->
+        <item name="colorPrimary">#212121</item>
+        <item name="colorPrimaryVariant">#000000</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+
+        <!-- Change Secondary colors to your retail green color -->
+        <item name="colorSecondary">#2E7D32</item>
+        <item name="colorSecondaryVariant">#1B5E20</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+
+        <!-- Status bar styling integration -->
+        <item name="android:statusBarColor">#F8F9FA</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- Canvas Background -->
+        <item name="android:windowBackground">#F8F9FA</item>
+    </style>
+</resources>
+
