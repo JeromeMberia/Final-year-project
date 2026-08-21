@@ -1,4 +1,4 @@
-```java
+
 package com.example.myshop;
 
 import android.os.Bundle;
@@ -117,7 +117,7 @@ public class AddProductActivity extends AppCompatActivity {
         etProductName.requestFocus();
     }
 }
-```
+
 
 package com.example.myshop;
 
