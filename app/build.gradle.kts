@@ -56,4 +56,7 @@ dependencies {
 
     // ADD THIS LINE: Official FastExcel extraction/reading engine
     implementation("org.dhatim:fastexcel-reader:0.19.0")
+
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
 }

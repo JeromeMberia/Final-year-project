@@ -1,5 +1,6 @@
 package com.example.myshop;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
@@ -24,6 +25,9 @@ import java.util.List;
 import java.util.Locale;
 
 public class MakeSaleActivity extends AppCompatActivity {
+
+    com.google.android.material.textfield.TextInputLayout tilPhone;
+    EditText etPhoneNumber;
 
     AutoCompleteTextView actProduct;
     EditText etSaleQuantity;
@@ -90,6 +94,14 @@ public class MakeSaleActivity extends AppCompatActivity {
 
         rvOrder.setAdapter(adapter);
         btnCompleteSale.setOnClickListener(v -> completeSale());
+
+        tilPhone = findViewById(R.id.tilPhone);
+        etPhoneNumber = findViewById(R.id.etPhoneNumber);
+
+        rgPayment.setOnCheckedChangeListener((group, checkedId) -> {
+            boolean isMpesa = checkedId == R.id.rbMpesa;
+            tilPhone.setVisibility(isMpesa ? android.view.View.VISIBLE : android.view.View.GONE);
+        });
     }
 
     private void setupAutoComplete() {
@@ -175,9 +187,65 @@ public class MakeSaleActivity extends AppCompatActivity {
             return;
         }
 
-        String paymentMethod = rbCash.isChecked() ? "Cash" : "M-Pesa";
+        if (rbMpesa.isChecked()) {
+            String phone = normalizePhoneNumber(etPhoneNumber.getText().toString().trim());
+            if (phone == null) {
+                etPhoneNumber.setError("Enter a valid Safaricom number");
+                return;
+            }
+            btnCompleteSale.setEnabled(false); // prevent double taps while STK push is in flight
+            triggerStkPush(phone, grandTotal);
+        } else {
+            finalizeSale("Cash");
+        }
+    }
 
-        // 1. Save core Sale instance
+    private String normalizePhoneNumber(String raw) {
+        raw = raw.replaceAll("[^0-9]", "");
+        if (raw.startsWith("0") && raw.length() == 10) {
+            return "254" + raw.substring(1);
+        }
+        if (raw.startsWith("254") && raw.length() == 12) {
+            return raw;
+        }
+        if (raw.startsWith("7") && raw.length() == 9) {
+            return "254" + raw;
+        }
+        return null;
+    }
+
+    private void triggerStkPush(String phone, double amount) {
+        MpesaApi api = RetrofitClient.getInstance().create(MpesaApi.class);
+        StkPushRequest request = new StkPushRequest(phone, amount);
+
+        api.stkPush(request).enqueue(new retrofit2.Callback<StkPushResponse>() {
+            @Override
+            public void onResponse(retrofit2.Call<StkPushResponse> call, retrofit2.Response<StkPushResponse> response) {
+                btnCompleteSale.setEnabled(true);
+                StkPushResponse body = response.body();
+
+                if (response.isSuccessful() && body != null && body.getError() == null) {
+                    Toast.makeText(MakeSaleActivity.this,
+                            "STK push sent. Ask customer to enter M-Pesa PIN.", Toast.LENGTH_LONG).show();
+                    // NOTE: this confirms the prompt was SENT, not that payment succeeded.
+                    // See caveat below about confirming actual payment.
+                    finalizeSale("M-Pesa");
+                } else {
+                    String msg = (body != null && body.getError() != null) ? body.getError() : "Payment request failed";
+                    Toast.makeText(MakeSaleActivity.this, msg, Toast.LENGTH_LONG).show();
+                }
+            }
+
+            @Override
+            public void onFailure(retrofit2.Call<StkPushResponse> call, Throwable t) {
+                btnCompleteSale.setEnabled(true);
+                Toast.makeText(MakeSaleActivity.this,
+                        "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void finalizeSale(String paymentMethod) {
         Sale sale = new Sale();
         sale.setSale_grand_total(grandTotal);
         sale.setSale_payment_method(paymentMethod);
@@ -185,7 +253,6 @@ public class MakeSaleActivity extends AppCompatActivity {
 
         long saleId = database.saleDao().insert(sale);
 
-        // 2. Loop through cart items to write to database and update stock logs
         for (OrderItem item : orderList) {
             Product product = item.getProduct();
 
@@ -198,12 +265,10 @@ public class MakeSaleActivity extends AppCompatActivity {
 
             database.saleItemDao().insert(saleItem);
 
-            // Deduct sold quantities from stock records
             product.setProduct_quantity(product.getProduct_quantity() - item.getQuantity());
             database.productDao().update(product);
         }
 
-        // 3. Clear cart variables and refresh UI screens
         orderList.clear();
         grandTotal = 0;
 
@@ -212,8 +277,14 @@ public class MakeSaleActivity extends AppCompatActivity {
 
         actProduct.setText("");
         etSaleQuantity.setText("");
+        etPhoneNumber.setText("");
         selectedProduct = null;
 
         Toast.makeText(this, "Sale completed successfully", Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(MakeSaleActivity.this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+        finish();
     }
 }

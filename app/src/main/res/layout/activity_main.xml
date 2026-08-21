@@ -64,13 +64,15 @@
                         android:id="@+id/btnSale"
                         android:layout_width="0dp"
                         android:layout_height="54dp"
+                        android:backgroundTint="#2E7D32"
                         android:text="Make Sale"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:backgroundTint="#2E7D32"
-                        app:layout_constraintTop_toTopOf="parent"
+                        android:textColor="#FFFFFF"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.0"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <View
                         android:id="@+id/divider1"
@@ -99,7 +101,7 @@
                         android:text="New Product"
                         android:textSize="14sp"
                         android:textStyle="bold"
-                        android:backgroundTint="@color/white"
+                        android:backgroundTint="@color/text_primary"
                         app:layout_constraintTop_toBottomOf="@id/divider1"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintEnd_toStartOf="@id/guidelineCore" />
@@ -113,7 +115,7 @@
                         android:text="Restock Item"
                         android:textSize="14sp"
                         android:textStyle="bold"
-                        android:backgroundTint="@color/white"
+                        android:backgroundTint="@color/text_primary"
                         app:layout_constraintTop_toBottomOf="@id/divider1"
                         app:layout_constraintStart_toEndOf="@id/guidelineCore"
                         app:layout_constraintEnd_toEndOf="parent" />

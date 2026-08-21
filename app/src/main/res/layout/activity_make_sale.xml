@@ -9,7 +9,7 @@
     android:background="#F8F9FA"
     tools:context=".MakeSaleActivity">
 
-    <!-- Top Input Card Context Area -->
+    <!-- Inputs Card -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardInputs"
         android:layout_width="match_parent"
@@ -20,61 +20,56 @@
         app:strokeWidth="0dp"
         app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Product Dropdown Section -->
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilProduct"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:hint="Search Product"
-                app:startIconDrawable="@android:drawable/ic_menu_search">
+                app:startIconDrawable="@android:drawable/ic_menu_search"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
 
                 <AutoCompleteTextView
                     android:id="@+id/actProduct"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="16dp"
-                    android:textSize="15sp" />
+                    android:layout_height="wrap_content" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Quantity Input Section -->
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilQuantity"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:hint="Quantity"
-                app:startIconDrawable="@android:drawable/ic_input_add">
+                app:startIconDrawable="@android:drawable/ic_input_add"
+                app:layout_constraintTop_toBottomOf="@id/tilProduct"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
 
                 <EditText
                     android:id="@+id/etSaleQuantity"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="number"
-                    android:textSize="15sp" />
+                    android:inputType="number" />
             </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Payment Methods Radio Container -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Payment Method"
-                android:textColor="#616161"
-                android:textSize="13sp"
-                android:textStyle="bold" />
 
             <RadioGroup
                 android:id="@+id/rgPayment"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:orientation="horizontal">
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@id/tilQuantity"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
 
                 <RadioButton
                     android:id="@+id/rbCash"
@@ -82,34 +77,53 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:checked="true"
-                    android:text="Cash"
-                    android:textSize="15sp" />
+                    android:text="Cash" />
 
                 <RadioButton
                     android:id="@+id/rbMpesa"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="M-Pesa"
-                    android:textSize="15sp" />
+                    android:text="M-Pesa" />
             </RadioGroup>
 
-            <!-- Add Item Button View Component -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPhone"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="M-Pesa Phone Number"
+                android:visibility="gone"
+                app:startIconDrawable="@android:drawable/ic_menu_call"
+                app:layout_constraintTop_toBottomOf="@id/rgPayment"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <EditText
+                    android:id="@+id/etPhoneNumber"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="phone" />
+            </com.google.android.material.textfield.TextInputLayout>
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddItem"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="54dp"
                 android:layout_marginTop="16dp"
                 android:text="Add Item to Order"
-                android:textSize="15sp"
-                android:textStyle="bold"
                 app:cornerRadius="12dp"
-                app:icon="@android:drawable/ic_input_add" />
+                app:icon="@android:drawable/ic_input_add"
+                app:layout_constraintTop_toBottomOf="@id/tilPhone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
 
-        </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Cart Layout Header Label -->
+    <!-- Cart Header -->
     <TextView
         android:id="@+id/txtOrder"
         android:layout_width="wrap_content"
@@ -123,7 +137,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cardInputs" />
 
-    <!-- Current Order Items List Framework -->
+    <!-- Cart List -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvOrder"
         android:layout_width="match_parent"
@@ -131,10 +145,10 @@
         android:layout_marginHorizontal="8dp"
         android:layout_marginTop="8dp"
         android:layout_marginBottom="12dp"
-        app:layout_constraintBottom_toTopOf="@+id/cardCheckoutPanel"
-        app:layout_constraintTop_toBottomOf="@id/txtOrder" />
+        app:layout_constraintTop_toBottomOf="@id/txtOrder"
+        app:layout_constraintBottom_toTopOf="@id/cardCheckoutPanel" />
 
-    <!-- Bottom Distinct Sticky Checkout Container Summary Panel -->
+    <!-- Checkout Panel -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardCheckoutPanel"
         android:layout_width="match_parent"
@@ -144,48 +158,49 @@
         app:strokeWidth="0dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="#FFFFFF"
-            android:orientation="vertical"
             android:padding="20dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/txtGrandTotalLabel"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:text="Grand Total Amount:"
+                android:textColor="#616161"
+                android:textSize="15sp"
+                app:layout_constraintTop_toTopOf="@id/tvGrandTotal"
+                app:layout_constraintBottom_toBottomOf="@id/tvGrandTotal"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/tvGrandTotal" />
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Grand Total Amount:"
-                    android:textColor="#616161"
-                    android:textSize="15sp" />
-
-                <TextView
-                    android:id="@+id/tvGrandTotal"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Ksh 0.00"
-                    android:textColor="#1B5E20"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+            <TextView
+                android:id="@+id/tvGrandTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ksh 0.00"
+                android:textColor="#1B5E20"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCompleteSale"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="56dp"
                 android:layout_marginTop="16dp"
                 android:backgroundTint="#2E7D32"
                 android:text="Complete Order Sale"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:cornerRadius="14dp" />
+                app:cornerRadius="14dp"
+                app:layout_constraintTop_toBottomOf="@id/tvGrandTotal"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
 
-        </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

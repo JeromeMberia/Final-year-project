@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ViewSalesActivity"
-    android:background="@color/white"
+    android:background="@color/screen_background"
     android:padding="12dp">
 
     <ImageButton

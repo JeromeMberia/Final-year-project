@@ -1,8 +1,11 @@
 package com.example.myshop;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -33,7 +36,7 @@ public class ProductDetailsActivity extends AppCompatActivity {
     TextView tvDateAdded;
     TextView tvLastRestock;
 
-    private Product currentProduct;
+    ScrollView scrollContainer;
 
     KioskDatabase database;
 
@@ -42,19 +45,15 @@ public class ProductDetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_product_details);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        Button testButton = findViewById(R.id.btnRestock);
-
-        if (testButton == null) {
-            Toast.makeText(this, "btnRestock NOT FOUND", Toast.LENGTH_LONG).show();
-        } else {
-            Toast.makeText(this, "btnRestock FOUND", Toast.LENGTH_LONG).show();
-        }
+        // Bind views
+        scrollContainer = findViewById(R.id.scrollContainer);
 
         etRestockQuantity = findViewById(R.id.etRestockQuantity);
         etRestockBuyingPrice = findViewById(R.id.etRestockBuyingPrice);
@@ -75,31 +74,37 @@ public class ProductDetailsActivity extends AppCompatActivity {
                 "KioskDB"
         ).allowMainThreadQueries().build();
 
-        // 1. Initialize the views (Place this where you initialize other findViews)
-        tvDateAdded = findViewById(R.id.tvDateAdded);
-        tvLastRestock = findViewById(R.id.tvLastRestock);
-
-
-
         productId = getIntent().getIntExtra("productId", 0);
 
         loadProduct(productId);
 
+        // Scroll the focused field into view above the keyboard
+        etRestockQuantity.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) scrollToView(etRestockQuantity);
+        });
+        etRestockBuyingPrice.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) scrollToView(etRestockBuyingPrice);
+        });
+        etRestockSellingPrice.setOnFocusChangeListener((v, hasFocus) -> {
+            // Scroll to the button here, so both the field AND btnRestock are visible
+            if (hasFocus) scrollToView(btnRestock);
+        });
+
         btnDelete.setOnClickListener(v -> {
-
             database.productDao().delete(productId);
-
             Toast.makeText(this, "Product deleted", Toast.LENGTH_SHORT).show();
-
             finish();
         });
 
-        btnRestock.setOnClickListener(v -> {
+        btnRestock.setOnClickListener(v -> restockProduct());
+    }
 
-            restockProduct();
-
+    private void scrollToView(View view) {
+        view.post(() -> {
+            if (scrollContainer != null) {
+                scrollContainer.smoothScrollTo(0, view.getTop());
+            }
         });
-
     }
 
     private void restockProduct() {
@@ -127,9 +132,7 @@ public class ProductDetailsActivity extends AppCompatActivity {
         double buyPrice = Double.parseDouble(buying);
         double sellPrice = Double.parseDouble(selling);
 
-
         Product product = database.productDao().getProductById(productId);
-
 
         product.setProduct_quantity(product.getProduct_quantity() + qty);
         product.setProduct_buy_price(buyPrice);
@@ -138,28 +141,22 @@ public class ProductDetailsActivity extends AppCompatActivity {
         database.productDao().update(product);
 
         Restock restock = new Restock();
-
         restock.setRestock_product_id(productId);
         restock.setRestock_quantity_added(qty);
         restock.setRestock_buy_price(buyPrice);
         restock.setRestock_selling_price(sellPrice);
         restock.setRestock_date(System.currentTimeMillis());
 
-
         database.restockDao().insert(restock);
 
         Toast.makeText(this, "Product Restocked Successfully", Toast.LENGTH_SHORT).show();
-
-        productId = getIntent().getIntExtra("productId", 0);
-
-        loadProduct(productId);
 
         etRestockQuantity.setText("");
         etRestockBuyingPrice.setText("");
         etRestockSellingPrice.setText("");
 
-        android.content.Intent intent = new android.content.Intent(ProductDetailsActivity.this, MainActivity.class);
-        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP | android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent intent = new Intent(ProductDetailsActivity.this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);
         finish();
     }
@@ -168,13 +165,11 @@ public class ProductDetailsActivity extends AppCompatActivity {
 
         Product product = database.productDao().getProductById(productId);
 
-        SimpleDateFormat displayFormatter = new SimpleDateFormat("dd MMM yyyy", Locale.getDefault());
-
-
-
         if (product == null) {
             return;
         }
+
+        SimpleDateFormat displayFormatter = new SimpleDateFormat("dd MMM yyyy", Locale.getDefault());
 
         tvProductName.setText(product.getProduct_name());
         tvQuantity.setText(String.valueOf(product.getProduct_quantity()));
@@ -184,20 +179,11 @@ public class ProductDetailsActivity extends AppCompatActivity {
         long createdTime = product.getProduct_created_date();
         tvDateAdded.setText(displayFormatter.format(new Date(createdTime)));
 
-
-
-
-
         Restock restock = database.restockDao().getLastRestock(productId);
         if (restock != null) {
-            // 1. Define the display format pattern
-            displayFormatter = new SimpleDateFormat("dd MMM yyyy", Locale.getDefault());
-
-            // 2. Extract the long timestamp and format it directly to the view
             long restockTime = restock.getRestock_date();
             tvLastRestock.setText(displayFormatter.format(new Date(restockTime)));
         } else {
-            // UX Fallback if the product has never been restocked yet
             tvLastRestock.setText("Never Restocked");
         }
     }

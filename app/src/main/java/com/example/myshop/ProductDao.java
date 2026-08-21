@@ -20,6 +20,9 @@ public interface ProductDao {
     @Query("DELETE FROM Product WHERE Product_id = :productId")
     void delete(int productId);
 
+    @Delete
+    void delete(Product product);
+
     @Query("SELECT * FROM Product")
     List<Product> getAllProducts();
 

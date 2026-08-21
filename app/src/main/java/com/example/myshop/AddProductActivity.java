@@ -3,6 +3,7 @@ package com.example.myshop;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -16,6 +17,8 @@ public class AddProductActivity extends AppCompatActivity {
 
     private EditText etProductName, etQuantity, etBuyingPrice, etSellingPrice;
     private Button btnSaveProduct;
+
+    private ImageButton btnBack;
 
     private KioskDatabase database;
 
@@ -44,6 +47,9 @@ public class AddProductActivity extends AppCompatActivity {
         ).allowMainThreadQueries().build();
 
         btnSaveProduct.setOnClickListener(view -> saveProduct());
+
+        btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
     }
 
     private void saveProduct() {

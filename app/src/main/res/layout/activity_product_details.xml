@@ -6,20 +6,24 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F9FA"
+    android:background="@color/screen_background"
     tools:context=".ProductDetailsActivity">
 
     <ScrollView
+        android:id="@+id/scrollContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipToPadding="false"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:paddingBottom="120dp">
 
             <!-- 1. HERO HEADER AREA -->
             <TextView
@@ -28,14 +32,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Product Name"
-                android:textColor="#212121"
+                android:textColor="@color/text_primary"
                 android:textSize="26sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- 2. STATUS CARD (CONVERTED CONTENT TO FLAT CONSTRAINTLAYOUT) -->
+            <!-- 2. STATUS CARD -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardStockStatus"
                 android:layout_width="match_parent"
@@ -53,13 +57,13 @@
                     android:layout_height="wrap_content"
                     android:padding="16dp">
 
-                    <!-- Row 1: Stock Status (Spans Left Side) -->
+                    <!-- Row 1: Stock Status -->
                     <TextView
                         android:id="@+id/txtQuantity"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Current Stock"
-                        android:textColor="#757575"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
@@ -76,14 +80,14 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/txtQuantity" />
 
-                    <!-- Row 2: Buying Price (Left Side) -->
+                    <!-- Row 2: Buying Price -->
                     <TextView
                         android:id="@+id/txtBuyingPrice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:text="Buying Price"
-                        android:textColor="#757575"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
@@ -94,19 +98,19 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Ksh 55"
-                        android:textColor="#212121"
+                        android:textColor="@color/text_primary"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/txtBuyingPrice" />
 
-                    <!-- Row 2: Selling Price (Right Side) -->
+                    <!-- Row 2: Selling Price -->
                     <TextView
                         android:id="@+id/txtSellingPrice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Selling Price"
-                        android:textColor="#757575"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="@id/guidelineVertical"
@@ -123,14 +127,14 @@
                         app:layout_constraintStart_toStartOf="@id/guidelineVertical"
                         app:layout_constraintTop_toBottomOf="@id/txtSellingPrice" />
 
-                    <!-- Row 3: Date Added (Left Side) -->
+                    <!-- Row 3: Date Added -->
                     <TextView
                         android:id="@+id/txtDateAdded"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:text="Date Added"
-                        android:textColor="#757575"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
@@ -141,19 +145,19 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="04 Jul 2026"
-                        android:textColor="#212121"
+                        android:textColor="@color/text_primary"
                         android:textSize="14sp"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/txtDateAdded"
                         app:layout_constraintBottom_toBottomOf="parent" />
 
-                    <!-- Row 3: Last Restock (Right Side) -->
+                    <!-- Row 3: Last Restock -->
                     <TextView
                         android:id="@+id/txtLastRestock"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Last Restock"
-                        android:textColor="#757575"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="@id/guidelineVertical"
@@ -164,13 +168,13 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="05 Jul 2026"
-                        android:textColor="#212121"
+                        android:textColor="@color/text_primary"
                         android:textSize="14sp"
                         app:layout_constraintStart_toStartOf="@id/guidelineVertical"
                         app:layout_constraintTop_toBottomOf="@id/txtLastRestock"
                         app:layout_constraintBottom_toBottomOf="parent" />
 
-                    <!-- Vertical Center Guideline for Balanced 2-Column Split -->
+                    <!-- Vertical Center Guideline -->
                     <androidx.constraintlayout.widget.Guideline
                         android:id="@+id/guidelineVertical"
                         android:layout_width="wrap_content"
@@ -191,14 +195,12 @@
                 android:text="Restock"
                 android:textStyle="bold"
                 android:textSize="16sp"
-                android:textColor="#212121"
+                android:textColor="@color/text_primary"
                 app:layout_constraintTop_toBottomOf="@id/cardStockStatus"
                 app:layout_constraintStart_toStartOf="parent"/>
 
-            <!-- INPUT FORM CARD (CONVERTED CONTENT TO FLAT CONSTRAINTLAYOUT) -->
+            <!-- INPUT FORM CARD -->
             <com.google.android.material.card.MaterialCardView
-
-
                 android:id="@+id/cardForm"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -227,7 +229,8 @@
                             android:id="@+id/etRestockQuantity"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:inputType="number" />
+                            android:inputType="number"
+                            android:focusableInTouchMode="true"/>
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilBuyingPrice"
@@ -244,7 +247,8 @@
                             android:id="@+id/etRestockBuyingPrice"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:inputType="numberDecimal" />
+                            android:inputType="numberDecimal"
+                            android:focusableInTouchMode="true"/>
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilSellingPrice"
@@ -261,7 +265,8 @@
                             android:id="@+id/etRestockSellingPrice"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:inputType="numberDecimal" />
+                            android:inputType="numberDecimal"
+                            android:focusableInTouchMode="true"/>
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnRestock"
@@ -278,12 +283,14 @@
                         app:layout_constraintBottom_toBottomOf="parent" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDelete"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:layout_marginTop="24dp"
+                android:layout_marginBottom="16dp"
                 android:text="Delete Product From Kiosk"
                 android:textColor="#D32F2F"
                 android:textSize="15sp"
@@ -293,11 +300,9 @@
                 app:layout_constraintTop_toBottomOf="@id/cardForm"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                android:layout_marginBottom="16dp"/>
+                app:layout_constraintBottom_toBottomOf="parent" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>
