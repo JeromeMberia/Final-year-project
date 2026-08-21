@@ -1,5 +1,6 @@
 package com.example.myshop;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
@@ -22,6 +23,10 @@ import androidx.room.Room;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class MakeSaleActivity extends AppCompatActivity {
 
@@ -89,7 +94,66 @@ public class MakeSaleActivity extends AppCompatActivity {
         });
 
         rvOrder.setAdapter(adapter);
-        btnCompleteSale.setOnClickListener(v -> completeSale());
+        btnCompleteSale.setOnClickListener(v -> onCompleteSaleClicked());
+    }
+
+
+    private void onCompleteSaleClicked() {
+        if (orderList.isEmpty()) {
+            Toast.makeText(this, "No items in order", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (rbMpesa.isChecked()) {
+            promptForPhoneAndPay();
+        } else {
+            completeSale();
+        }
+    }
+
+    private void promptForPhoneAndPay() {
+        EditText input = new EditText(this);
+        input.setHint("2547XXXXXXXX");
+
+        new AlertDialog.Builder(this)
+                .setTitle("Enter M-Pesa Number")
+                .setView(input)
+                .setPositiveButton("Send", (dialog, which) -> {
+                    String phone = input.getText().toString().trim();
+                    if (phone.isEmpty()) {
+                        Toast.makeText(this, "Enter a phone number", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    sendStkPush(phone);
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void sendStkPush(String phoneNumber) {
+        ApiService api = RetrofitClient.getInstance().create(ApiService.class);
+        StkPushRequest request = new StkPushRequest(phoneNumber, grandTotal);
+
+        Toast.makeText(this, "Sending STK push...", Toast.LENGTH_SHORT).show();
+
+        api.stkPush(request).enqueue(new Callback<StkPushResponse>() {
+            @Override
+            public void onResponse(Call<StkPushResponse> call, Response<StkPushResponse> res) {
+                if (res.isSuccessful() && res.body() != null && res.body().isSuccess()) {
+                    Toast.makeText(MakeSaleActivity.this,
+                            "STK push sent. Ask customer to enter PIN.", Toast.LENGTH_LONG).show();
+                    completeSale();
+                } else {
+                    Toast.makeText(MakeSaleActivity.this,
+                            "Payment request failed", Toast.LENGTH_LONG).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<StkPushResponse> call, Throwable t) {
+                Toast.makeText(MakeSaleActivity.this,
+                        "Network error: " + t.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     private void setupAutoComplete() {
