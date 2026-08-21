@@ -25,7 +25,7 @@
         android:layout_height="wrap_content"
         android:text="Sales History"
         android:textSize="20sp"
-        android:textColor="@color/black"
+        android:textColor="@color/text_primary"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@+id/btnBack"
         app:layout_constraintStart_toEndOf="@+id/btnBack"
